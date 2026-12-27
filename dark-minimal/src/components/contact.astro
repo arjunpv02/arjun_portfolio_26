@@ -1,0 +1,142 @@
+---
+const base = import.meta.env.BASE_URL;
+const channels = [
+  { label: "WhatsApp Business", icon: "whatsapp", href: "https://wa.me/919207836435?text=Hi%20Arjun%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/arjunpv02/" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/arjunpv02/" },
+  { label: "arjunpv0318@gmail.com", icon: "mail", href: "mailto:arjunpv0318@gmail.com", copy: "arjunpv0318@gmail.com" },
+  { label: "+91 92078 36435", icon: "phone", href: "tel:+919207836435", copy: "+919207836435" },
+];
+---
+<section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <header class="text-center mb-12">
+      <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let’s talk</h2>
+      <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-2">Contact me</h3>
+      <p>Have a question or a project in mind? Feel free to reach out.</p>
+      <p class="mt-2">Location · India</p>
+    </header>
+    <div class="contact-body grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+      <div>
+        <p class="mb-3">Feel free to connect with me directly.</p>
+        {channels.map(({ label, icon, href, copy }) => (
+          <div class="contact-row flex items-center border-b border-[var(--white-icon-tr)]">
+            <a href={href} class="channel flex flex-1 items-center gap-3 py-3" target={copy ? undefined : "_blank"} rel={copy ? undefined : "noopener noreferrer"}>
+              {icon === "instagram" ? (
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" />
+                </svg>
+              ) : <img src={`${base}/svg/${icon}.svg`} alt="" width="25" height="25" />}
+              <span>{label}</span>
+              {icon === "instagram" && <span class="handle text-sm">@arjunpv02</span>}
+              {!copy && <span aria-hidden="true" class="ml-auto text-[var(--sec)]">↗</span>}
+            </a>
+            {copy && <button type="button" data-copy={copy} class="copy-button" aria-label={`Copy ${icon === "mail" ? "email address" : "phone number"}`} title={`Copy ${label}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 6V4H4v13h2"/></svg>
+            </button>}
+          </div>
+        ))}
+        <p class="text-sm mt-2" role="status" id="copy-status"></p>
+      </div>
+
+      <div>
+        <form
+          id="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID_HERE"
+          method="POST"
+          class="flex flex-col gap-4"
+        >
+          <input
+            type="text"
+            name="from_name"
+            placeholder="Name"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
+          />
+          <input
+            type="email"
+            name="reply_to"
+            placeholder="Email"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
+          />
+          <textarea
+            name="message"
+            placeholder="Message"
+            rows="6"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)] resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]"
+          >
+            Submit
+          </button>
+        </form>
+        <div
+          id="form-message"
+          class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg"
+        >
+          ✅ Thank you for your message!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module" is:inline>
+  const form = document.getElementById("contact-form");
+  const formMessage = document.getElementById("form-message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+      if (response.ok) {
+        form.reset();
+        form.style.display = "none";
+        formMessage.classList.remove("hidden");
+      } else {
+        const data = await response.json();
+        console.error("Error response:", data);
+        alert("There was a problem sending your message.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("There was a problem sending your message.");
+    }
+  });
+</script>
+
+<style>
+  input::placeholder, textarea::placeholder { color: var(--white-icon); opacity: 1; }
+  .copy-button { border: 1px solid var(--white-icon-tr); border-radius: 6px; padding: 6px; color: var(--white-icon); }
+  .copy-button:hover, .copy-button:focus-visible { color: var(--sec); }
+  @media (hover: hover) {
+    .copy-button, .handle { opacity: 0; }
+    .copy-button { pointer-events: none; }
+    .contact-body:hover .copy-button, .contact-body:focus-within .copy-button { opacity: 1; pointer-events: auto; }
+    .channel:hover .handle, .channel:focus-visible .handle { opacity: 1; }
+  }
+</style>
+<script>
+  const status = document.querySelector<HTMLElement>("#copy-status");
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        if (status) status.textContent = button.dataset.copy!.includes("@") ? "Email address copied." : "Phone number copied.";
+      } catch {
+        if (status) status.textContent = "Select the email address or phone number to copy it manually.";
+      }
+    });
+  });
+</script>

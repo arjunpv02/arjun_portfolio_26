@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs><linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#bea3ff"/><stop offset="1" stop-color="#8060b1"/></linearGradient></defs>
+  <rect width="400" height="280" fill="url(#sky)"/>
+  <g fill="none" stroke="#33233e" opacity=".55"><circle cx="285" cy="107" r="78"/><circle cx="285" cy="107" r="65"/><circle cx="285" cy="107" r="52"/></g>
+  <g fill="#221d26"><path d="M0 220h92v-24h42v-24h42v-24h42v-24h42v-24h42v-24h98v204H0z"/></g>
+  <g fill="none" stroke="#b99ce6" opacity=".6"><path d="m92 220 72 60m-30-84 98 84m-56-108 128 108m-86-132 173 132m-131-156 140 112m-98-136 98 79"/></g>
+</svg>

@@ -1,0 +1,61 @@
+---
+const baseUrl = import.meta.env.BASE_URL;
+
+const technologies = [
+  ["odoo", "Odoo"], ["python", "Python"], ["postgresql", "PostgreSQL"],
+  ["erp", "ERP"], ["javaScript", "JavaScript"], ["linux", "Linux Server"],
+  ["github", "GitHub"], ["jira", "Jira"], ["agile", "Agile Methodology"],
+  ["HTML5", "HTML5"], ["CSS3", "CSS"], ["bootstrap", "Bootstrap"],
+  ["nodejs", "Node.js"], ["express", "Express"], ["angular", "Angular"], ["gitlab", "GitLab"],
+  ["bitbucket", "Bitbucket"],
+];
+---
+
+<div class="relative overflow-x-hidden pt-8 pb-[0.8rem]">
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--background)] to-transparent z-20"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--background)] to-transparent z-20"></div>
+
+  <div class="flex animate-scroll w-max will-change-transform">
+    {
+      [...technologies, ...technologies].map(([icon, label], index) => (
+        <div 
+          class="flex items-center gap-2 pr-12 md:pr-20 group transition-all duration-300"
+          aria-hidden={index >= technologies.length ? "true" : "false"}
+        >
+          <img
+            src={`${baseUrl}/svg/${icon}.svg`}
+            alt={icon === "odoo" ? label : ""}
+            class="h-7 w-auto object-contain transition-transform group-hover:scale-110 opacity-60"
+            width={icon === "odoo" ? 621 : 30}
+            height={icon === "odoo" ? 196 : 30}
+            loading={index < technologies.length ? "eager" : "lazy"}
+            decoding="async"
+          />
+          {icon !== "odoo" && <span class="text-lg font-medium text-[var(--white-icon)] whitespace-nowrap">
+            {label}
+          </span>}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  @keyframes scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-scroll {
+    animation: scroll 60s linear infinite;
+  }
+
+  @media (min-width: 768px) {
+    .animate-scroll {
+      animation-duration: 50s;
+    }
+  }
+</style>

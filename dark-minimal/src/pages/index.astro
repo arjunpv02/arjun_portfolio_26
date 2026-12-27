@@ -1,0 +1,181 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import SkillsList from "@/React/SkillsList";
+import Home from "@/components/home.astro";
+import Projects from "@/components/projectIndex.astro";
+import Blog from "@/components/blog.astro";
+import Contact from "@/components/contact.astro";
+import Footer from "@/components/footer.astro";
+
+const education = [
+  { company: "Master of Computer Applications", dates: "Aug 2022 – Oct 2024", logo: "ncerc.png",
+    institution: "Nehru College of Engineering and Research Centre, Pampady",
+    points: ["Studied web development and machine learning.", "Published research on using machine learning to analyse football players’ performance."] },
+  { company: "BSc Computer Science", dates: "Jun 2019 – Apr 2022", logo: "sadanam.png",
+    institution: "Sadanam Kumaran College, Pathiripala · University of Calicut",
+    points: ["Studied programming, computer science fundamentals and application development."] },
+];
+
+const experience = [
+  { logo: "apps-team.png", company: "Apps Team Technologies", website: "https://appsteamtechnologies.com/", dates: "Aug 2026 – Present", current: true, points: [
+    "Built vehicle tracking workflows for GPS, SIM, dashcam and satellite installations, maintenance, subscriptions and customer portal access to device data.",
+    "Tracked devices and accessories from stock transfers through technician allocation to installation on each vehicle.",
+    "Customized recurring and milestone billing, proforma-to-invoice conversion, subscription renewals and payment collection tracking.",
+    "Built custom ordering and fulfilment workflows for Gold Star’s kitchen equipment store and internal HR tools for attendance, payroll and payslips.",
+  ] },
+  {
+    logo: "ispg.jpg", company: "ISPG Technologies", dates: "Apr 2025 – Jul 2026",
+    website: "https://www.ispg.co/en",
+    points: [
+      "Built an Odoo point of sale where drivers could share one login, run separate sales sessions and check stock across warehouses.",
+      "Customized manufacturing workflows for construction equipment, from planning components to tracking production and delivery.",
+      "Connected barcode scans to lot records so teams could trace deliveries, issue invoices and track cash for each van.",
+    ],
+  },
+  {
+    logo: "oser.jpg", company: "OSER.AI", dates: "Nov 2024 – Feb 2025",
+    points: [
+      "Worked with the product team to design and deploy web apps that made business data easier to access.",
+      "Reworked REST APIs to exchange data with Odoo and integrated dashboards so teams could review it in one place.",
+    ],
+  },
+  {
+    logo: "ewolwe.png", company: "Ewolwe", dates: "Jan 2024 – Sep 2024",
+    website: "https://ewolwe.in/",
+    points: [
+      "Built the shopping cart and order processing for ADD KART, a Django e-commerce app, during my Python internship.",
+      "Integrated and deployed the app, then optimized its APIs and backend logic to reduce response times.",
+    ],
+  },
+];
+---
+
+<Layout title="Arjun">
+  <Nav />
+  <Home />
+  <section id="about" class="max-w-5xl mx-auto scroll-mt-24 pt-[1.2rem] pb-12">
+    <h2 class="text-4xl md:text-5xl font-medium mb-6">About Me</h2>
+    <div class="max-w-3xl space-y-4 text-[var(--white-icon)]">
+      <p>I’m Arjun, a software engineer from Kerala with two years of experience building business apps and ERP systems. I like to start by walking through a team’s day and asking where the work gets stuck.</p>
+      <p>I’ve built Odoo workflows for van sales, manufacturing and fleet operations. That can mean giving a driver live stock figures or connecting a technician’s installation record to the customer’s next invoice.</p>
+      <p>As a freelancer, I help businesses turn ideas into working apps, customize Odoo and connect tools through APIs. I also help teams explore AI integrations for tasks like extracting order details from emails, so people spend less time retyping data.</p>
+    </div>
+  </section>
+  <section id="what-i-do" class="max-w-5xl mx-auto scroll-mt-24 py-12">
+    <SkillsList client:load />
+  </section>
+  <section id="experience" class="max-w-5xl mx-auto scroll-mt-24 py-12">
+    <h2 class="text-4xl md:text-5xl font-medium mb-6">Experience</h2>
+    <ol class="experience-timeline">
+      {experience.map(({ company, dates, points, logo, current, website }) => {
+        const CompanyLink = website ? "a" : "span";
+        const linkProps = website ? { href: website, title: website, target: "_blank", rel: "noopener noreferrer" } : {};
+        return (
+        <li class:list={{ "current-role": current }}>
+          <span class="experience-date">{dates}</span>
+          <span class="experience-rail" aria-hidden="true"></span>
+          <div class="experience-description">
+            <h3 class="text-lg font-medium mb-1"><CompanyLink {...linkProps}>{company}</CompanyLink></h3>
+            {points.length > 0 && (
+              <ul class="experience-points">{points.map(point => <li>{point}</li>)}</ul>
+            )}
+          </div>
+          <CompanyLink {...linkProps} class="experience-logo" data-logo={logo}>
+            <img src={`${import.meta.env.BASE_URL}/company-logos/${logo}`} width="80" height="50" alt={website ? company : ""} loading="lazy" />
+          </CompanyLink>
+        </li>
+        );
+      })}
+    </ol>
+  </section>
+  <Projects />
+  <section id="education" class="max-w-5xl mx-auto scroll-mt-24 py-12">
+    <svg width="0" height="0" aria-hidden="true" class="absolute">
+      <filter id="college-background" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 -4 -4 0 12" />
+      </filter>
+    </svg>
+    <h2 class="text-4xl md:text-5xl font-medium mb-6">Education</h2>
+    <ol class="experience-timeline">
+      {education.map(({ company, institution, dates, logo, points }) => (
+        <li>
+          <span class="experience-date">{dates}</span>
+          <span class="experience-rail" aria-hidden="true"></span>
+          <div class="experience-description">
+            <h3 class="text-lg font-medium mb-1">{company}</h3>
+            <p class="text-sm mb-1">{institution}</p>
+            {points.length > 0 && (
+              <ul class="experience-points">{points.map(point => <li>{point}</li>)}</ul>
+            )}
+          </div>
+          <span class="experience-logo" data-logo={logo}>
+            <img src={`${import.meta.env.BASE_URL}/company-logos/${logo}`} width="80" height="50" alt="" loading="lazy" />
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <Blog />
+  <section id="love" aria-label="Love" class="py-8 text-center">
+    <a href={`${import.meta.env.BASE_URL}/love/`} data-love aria-label="Open Love" class="text-[#a9253e] text-3xl">♥</a>
+  </section>
+  <Contact />
+  <Footer />
+</Layout>
+
+<style>
+  .experience-description a:is(:hover, :focus-visible) { color: var(--sec); }
+  a.experience-logo:is(:hover, :focus-visible) { outline: 1px solid var(--sec); }
+  #education .experience-logo img { object-fit: contain; mix-blend-mode: normal; }
+  #education [data-logo="sadanam.png"] img { filter: url(#college-background); }
+  #education [data-logo="ncerc.png"] img { object-fit: cover; object-position: center 15%; transform: scale(1.35); filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  .experience-timeline { list-style: none; }
+  .experience-timeline > li {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 15vw, 10rem) 1rem minmax(0, 1fr) clamp(2.75rem, 10vw, 5rem);
+    column-gap: clamp(.5rem, 2vw, 1.5rem);
+  }
+  .experience-date { padding-top: .2rem; font-size: .875rem; color: var(--white-icon); }
+  .experience-description { padding-bottom: 1rem; }
+  .experience-points { list-style: disc; padding-inline-start: 1rem; }
+  .experience-points, .current-role .experience-description { font-size: .8125rem; line-height: 1.3; color: var(--white-icon); }
+  .current-role .experience-description { min-height: calc(1rem + 1.75rem + 3lh); }
+  .experience-logo {
+    width: 100%;
+    align-self: start;
+    aspect-ratio: 4 / 2.5;
+    overflow: hidden;
+    border-radius: .3rem;
+  }
+  .experience-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: screen;
+  }
+  .experience-logo[data-logo="apps-team.png"] img {
+    object-fit: contain;
+    mix-blend-mode: normal;
+  }
+  /* Turn white JPEG margins black so screen blending reveals the page. */
+  .experience-logo[data-logo$=".jpg"] img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.08);
+  }
+  .experience-logo[data-logo="ispg.jpg"] img { transform: scale(1.52); }
+  .experience-logo[data-logo="ewolwe.png"] img {
+    filter: contrast(1.4);
+    transform: scale(1.1);
+  }
+  .experience-timeline > li:last-child .experience-description { padding-bottom: 0; }
+  .experience-rail { position: relative; }
+  .experience-rail::before, .experience-rail::after {
+    content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+    background: var(--sec);
+  }
+  .experience-rail::before { width: 1px; inset-block: 0; }
+  .experience-timeline > li:first-child .experience-rail::before { top: .65rem; }
+  .experience-timeline > li:last-child .experience-rail::before { bottom: auto; height: .65rem; }
+  .experience-rail::after { width: .55rem; height: .55rem; top: .4rem; border-radius: 50%; }
+  .current-role .experience-rail::after { outline: 1px solid var(--sec); outline-offset: 2px; }
+</style>

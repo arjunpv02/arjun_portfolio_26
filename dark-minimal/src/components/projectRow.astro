@@ -1,0 +1,48 @@
+---
+interface Props {
+  name: string;
+  category: string;
+  points: string[];
+  imageIndex: number;
+  image?: string;
+  logo?: string;
+}
+const { name, category, points, imageIndex, image, logo } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<details data-project>
+  <summary>
+    <span><strong>{name}</strong><small>{category}</small></span>
+    <span class="row-end">
+      {logo && <img class="company-logo" src={`${base}/company-logos/${logo}`} width="72" height="54" alt="" loading="lazy" />}
+      <span class="arrow" aria-hidden="true">⌄</span>
+    </span>
+  </summary>
+  <div class="detail grid items-center gap-4 sm:grid-cols-[1fr_minmax(0,300px)]">
+    <div>
+      <h3 class="font-medium">Key Highlights</h3>
+      <ul class="list-disc pl-5 mt-2 space-y-2 text-sm">{points.map((point: string) => <li>{point}</li>)}</ul>
+    </div>
+    <figure>
+      {image ? <img class="project-photo" src={`${base}/${image}`} alt={image === "ev-fleet.png" ? "Electric truck charging at a fleet depot" : "Workers unloading bags of ice from a refrigerated van"} loading="lazy" /> : <div class="project-image" role="img" aria-label={`${name} conceptual illustration`}
+        style={`background-image:url('${base}/project-illustrations.png');background-position:${(imageIndex % 4) * (100 / 3)}% ${Math.floor(imageIndex / 4) * (100 / 3)}%`}></div>}
+    </figure>
+  </div>
+</details>
+<style>
+  summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; padding: .85rem 0; border-bottom:1px solid var(--white-icon-tr); }
+  strong { font-size:1.125rem; font-weight:600; }
+  small { display:block; color:var(--white-icon); margin-top:.2rem; }
+  .row-end { display:flex; align-items:center; gap:.75rem; }
+  .arrow { color:var(--sec); display:inline-block; font-size:1.35rem; }
+  details[open] .arrow { transform:rotate(180deg); }
+  .detail { border-left:5px double var(--sec); margin:1rem 0 .75rem .5rem; padding:.75rem 1rem; }
+  .company-logo { width: 4.5rem; aspect-ratio: 4 / 3; height: auto; object-fit: contain; padding: .25rem; background: #222; border-radius: .3rem; }
+  .project-image { aspect-ratio: 4 / 3; background-size: 400% 400%; border-radius: .3rem; }
+  .project-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .3rem; }
+  .company-logo[src$="gulf-modern.jpg"] { object-fit: cover; background: white; }
+  .company-logo[src$="ncerc.png"], .company-logo[src$="oser.jpg"] {
+    background: white;
+    filter: invert(1) hue-rotate(180deg);
+  }
+</style>

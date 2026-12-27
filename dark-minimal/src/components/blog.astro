@@ -1,0 +1,28 @@
+---
+// Add article URLs as the essays are published. The first post is featured.
+const posts: { title: string; url?: string }[] = [
+  { title: "Low pay and long hours in India’s workplaces" },
+  { title: "The first business question I’d ask a founder" },
+  { title: "Reading Naval Ravikant on wealth and enough" },
+];
+const featured = posts[0];
+---
+
+<section id="blog" aria-labelledby="blog-title" class="scroll-mt-24 py-12">
+  <div class="max-w-3xl mx-auto grid md:grid-cols-[2fr_3fr] gap-8 items-center">
+    <img src={`${import.meta.env.BASE_URL}/blog-cover.svg`} width="400" height="280"
+      loading="lazy" alt="Violet editorial illustration of steps rising toward concentric circles"
+      class="w-full rounded-xl" />
+    <div>
+      <h2 id="blog-title" class="text-4xl md:text-5xl font-medium mb-4">Blog</h2>
+      <p class="text-[var(--white-icon)] mb-4">I’m writing about the choices founders make and what those choices mean for the people who work with them. Books on psychology, business, and purpose help me ask better questions.</p>
+      {featured.url && <a class="text-[var(--sec)] hover:underline" href={featured.url}>{featured.title} ↗</a>}
+      <details>
+        <summary class="text-[var(--sec)] cursor-pointer w-fit">{featured.url ? "More essays" : "Preview three upcoming essays"}</summary>
+        <ul class="mt-3 space-y-2">
+          {posts.map(post => <li>{post.url ? <a class="text-[var(--sec)] hover:underline" href={post.url}>{post.title} ↗</a> : post.title}</li>)}
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>

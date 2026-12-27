@@ -1,0 +1,225 @@
+---
+const stars = Array.from({ length: 180 }, (_, i) => ({
+  x: ((i * 811 + i * i * 17) % 997) / 10,
+  y: ((i * 449 + i * i * 13) % 991) / 10,
+  size: i % 13 === 0 ? 3 : i % 3 === 0 ? 2 : 1,
+  opacity: .28 + (i % 7) / 10,
+}));
+// Start and bend positions relative to the moon’s right cheek.
+const kisses = [
+  ["-5vw", "100svh", "1em", "3em"],
+  ["-50vw", "3em", "-1em", "2em"],
+  ["90vw", "100svh", "3em", "3em"],
+  ["100vw", "0em", "4em", ".25em"],
+  ["2.5em", "-30svh", "2.25em", "0em"],
+];
+const beat = 3;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/moon-icon.svg`} />
+    <title>Love</title>
+  </head>
+  <body>
+    <main aria-label="A starry sky with a smiling moon">
+      {stars.map(({x,y,size,opacity}, index) => <i aria-hidden="true" style={`left:${x}%;top:${y}%;width:${size}px;height:${size}px;opacity:${opacity};animation-delay:-${index % 13}s;animation-duration:${6+index%7}s`} />)}
+      <div class="memories" aria-hidden="true">
+        {Array.from({length:25}, (_, index) => (
+          <img src={`${import.meta.env.BASE_URL}/love-memories/${index}.webp`} alt=""
+            style={`--x:${[5,77,22,94,50][index%5]}%;--tilt:${(index*13)%29-14}deg;--delay:-${(index*7)%25 * 2}s`} />
+        ))}
+        {Array.from({length:10}, (_, index) => (
+          <span style={`--x:${[12,85,31,67,97,4,76,22,90,39][index]}%;--delay:-${index*2.3}s`}>😘</span>
+        ))}
+      </div>
+      <div class="moon-scene" style={`--beat:${beat}s;--cycle:${beat * kisses.length}s`}>
+        <div class="moon">
+          <img src={`${import.meta.env.BASE_URL}/smiling-moon.jpg`} width="452" height="678" alt="Smiling moon" />
+          <div class="blush"></div>
+        </div>
+        {kisses.map(([x,y,bendX,bendY], index) => (
+          <span class="kiss" aria-hidden="true"
+            style={`--x:${x};--y:${y};--bend-x:${bendX};--bend-y:${bendY};--start:${beat * index}s`}><span>😘</span></span>
+        ))}
+      </div>
+      <button type="button" class="music" aria-label="Play music" aria-pressed="false">♫</button>
+      <button type="button" class="card" aria-label="Send a shower of hearts">
+        <img src={`${import.meta.env.BASE_URL}/love-story.gif`} width="400" height="500" alt="Our memories together, from silly selfies to sunsets by the sea. I love you to the moon and back." />
+      </button>
+      <a aria-label="Back to portfolio" href={`${import.meta.env.BASE_URL}/`}>←</a>
+    </main>
+  </body>
+</html>
+<script>
+  const music = document.querySelector<HTMLButtonElement>(".music")!;
+  let audio: AudioContext | undefined;
+  let timer: number | undefined;
+  let beat = 0;
+  const tune = [64, 67, 71, 74, 71, 67, 62, 66, 69, 73, 69, 66,
+                60, 64, 67, 71, 74, 76, 62, 69, 67, 66, 64, 0];
+  function playNote() {
+    if (!audio) return;
+    const note = tune[beat++ % tune.length];
+    if (!note) return;
+    const start = audio.currentTime;
+    const bell = audio.createOscillator();
+    const volume = audio.createGain();
+    bell.frequency.value = 440 * 2 ** ((note - 69) / 12);
+    volume.gain.setValueAtTime(0, start);
+    volume.gain.linearRampToValueAtTime(.09, start + .018);
+    volume.gain.exponentialRampToValueAtTime(.0001, start + 1.7);
+    bell.connect(volume).connect(audio.destination);
+    bell.start(start);
+    bell.stop(start + 1.8);
+  }
+  music.onclick = async () => {
+    audio ??= new AudioContext();
+    const playing = timer === undefined;
+    if (playing) {
+      await audio.resume();
+      playNote();
+      timer = window.setInterval(playNote, 380);
+    } else {
+      window.clearInterval(timer);
+      timer = undefined;
+      await audio.suspend();
+    }
+    music.setAttribute("aria-pressed", String(playing));
+    music.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+    music.textContent = playing ? "Ⅱ" : "♫";
+  };
+  window.addEventListener("pagehide", () => {
+    if (timer !== undefined) music.click();
+  });
+  const card = document.querySelector<HTMLButtonElement>(".card");
+  card?.addEventListener("click", () => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (let i = 0; i < (reduced ? 1 : 16); i++) {
+      const heart = document.createElement("span");
+      heart.textContent = i % 4 === 0 ? "😘" : "♥";
+      heart.setAttribute("aria-hidden", "true");
+      heart.style.cssText = "position:absolute;left:47%;top:42%;pointer-events:none;font-size:32px;color:" + ["#ff6494","#ffbdcf","#a476ff"][i%3];
+      card.append(heart);
+      const angle = i * Math.PI / 8;
+      const distance = reduced ? 0 : card.clientWidth * (.55 + Math.random()*.35);
+      const transform = `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`;
+      const burst = heart.animate([{opacity:1},{opacity:0, transform}], {duration:1100, easing:"ease-out"});
+      burst.onfinish = () => heart.remove();
+    }
+  });
+</script>
+<style>
+  body { margin:0; background:#070716; }
+  main { position:relative; min-height:100svh; overflow:hidden; background:radial-gradient(ellipse at 25% 0%, #262041, transparent 55%); }
+  i { position:absolute; border-radius:50%; background:#eeebff; box-shadow:0 0 6px #c7adff; }
+  main { display:grid; place-items:center; }
+  .memories { position:absolute; inset:0; pointer-events:none; }
+  .memories img, .memories span {
+    position:absolute; left:var(--x); top:0; translate:-50% 0;
+    animation:rise 50s linear var(--delay) infinite;
+  }
+  .memories img {
+    width:clamp(76px, min(11vw,15svh), 150px); aspect-ratio:1;
+    object-fit:cover; rotate:var(--tilt); opacity:.54;
+    border:4px solid #fff8ef; border-bottom-width:12px;
+    box-shadow:0 6px 25px #05031d99;
+  }
+  .memories span { font-size:clamp(22px,3vw,40px); animation-duration:23s; }
+  @keyframes rise {
+    from { transform:translate(0,115svh); }
+    50% { transform:translate(2vw,42svh); }
+    to { transform:translate(-1vw,-32svh); }
+  }
+  .music {
+    position:absolute; top:8%; left:calc(5% + clamp(120px,16vw,160px));
+    width:44px; height:44px; cursor:pointer; border-radius:50%;
+    background:#211833e6; color:#ffe59e; border:1px solid #ffe59e80;
+    font:24px system-ui; box-shadow:0 0 22px #ffbe6940;
+  }
+  .music[aria-pressed=true] { color:#ffadbf; border-color:currentColor; }
+  .blush {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 15% 9% at 21% 55%,#ff516bcc,transparent),
+      radial-gradient(ellipse 15% 9% at 79% 55%,#ff516bcc,transparent);
+  }
+  .card {
+    position:relative; width:min(400px, 78vw, 66svh); border:0;
+    background:none; padding:0; cursor:pointer; rotate:-2deg;
+    box-shadow:0 18px 60px #03021188;
+  }
+  button img { display:block; width:100%; height:auto; }
+  .moon::before, .moon::after {
+    content:""; position:absolute; z-index:1; top:34%; left:20%;
+    width:20%; height:16%; border-radius:50%; opacity:0;
+    background:radial-gradient(ellipse 56% 75% at 50% 1%, #ffdf75 64%, #764020 68% 77%, #ffe480 82%);
+  }
+  .moon::after { left:59%; }
+  @media (max-width: 760px) {
+    .card { margin-top:calc(16svh + 118px); width:min(78vw, 400px, max(160px, calc(64svh - 115px))); }
+  }
+  @media (max-height:480px) and (orientation:landscape) {
+    .card { margin:0 0 0 18vw; width:min(46vw,65svh); }
+    .music { left:5%; top:calc(8% + 124px); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    i { animation-name:drift; animation-iteration-count:infinite; animation-direction:alternate; }
+    .kiss { animation:kiss var(--cycle) linear var(--start) infinite; }
+    .moon::before, .moon::after { animation:blink var(--beat) ease-in-out infinite; }
+    .blush { animation:blush var(--beat) ease-in-out infinite; }
+    .card { animation:arrive .8s cubic-bezier(.18,.86,.35,1.25), float 5s ease-in-out infinite alternate; }
+    .card img { transition:transform .35s; }
+    .card:active img { transform:scale(.93) rotate(-4deg); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .memories img, .memories span { animation-play-state:paused; }
+  }
+  @keyframes arrive { from { transform:scale(.5) rotate(-16deg); opacity:0; } to { transform:scale(1); opacity:1; } }
+  /* Each flight occupies one fifth of the cycle. Contact at 11% = 55% of one beat. */
+  @keyframes kiss {
+    0% { opacity:0; transform:translate(var(--x),var(--y)) scale(.6); animation-timing-function:ease-out; }
+    3% { opacity:1; }
+    8% { transform:translate(var(--bend-x),var(--bend-y)) scale(1.12); animation-timing-function:ease-in-out; }
+    11%,13% { opacity:1; transform:translate(0,0) scale(1); }
+    16%,100% { opacity:0; transform:translate(.25em,-.4em) scale(.5); }
+  }
+  @keyframes blush { 0%,54%,100% { opacity:.08; } 64%,82% { opacity:1; } }
+  @keyframes drift { to { transform:translate(10px,-14px); filter:brightness(.55); } }
+  @keyframes blink {
+    0%,59%,88%,100% { opacity:0; transform:scaleY(.05); }
+    65%,80% { opacity:1; transform:scaleY(1); }
+  }
+  @keyframes float { to { rotate:2deg; translate:0 -9px; } }
+  .moon-scene {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    top: 8%;
+    left: 5%;
+    width: clamp(120px, 16vw, 160px);
+    aspect-ratio: 1;
+  }
+  .kiss {
+    position:absolute; top:56%; left:98%; translate:-50% -50%;
+    font-size:clamp(34px,4vw,48px); line-height:1; opacity:0;
+  }
+  .kiss > span { display:block; transform:scaleX(-1); }
+  .moon {
+    position:absolute;
+    inset:0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .moon img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 163.8%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50.22%, -50.15%);
+  }
+  a { position:absolute; right:5%; top:5%; color:#f7e3a7; font:26px system-ui; text-decoration:none; }
+</style>
