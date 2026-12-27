@@ -4,10 +4,12 @@ import tailwind from "@astrojs/tailwind";
 
 import react from "@astrojs/react";
 
-// https://astro.build/config
+// Vercel hosts the app at the origin. The two local previews use a subdirectory.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 export default defineConfig({
-  site: "https://themewagon.github.io",
-  base: "/dark-minimal",
+  site: productionHost ? `https://${productionHost}` : "http://localhost:4321",
+  base: process.env.VERCEL === "1" || productionHost ? "/" : "/dark-minimal/",
+  trailingSlash: "always",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {

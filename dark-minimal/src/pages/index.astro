@@ -82,7 +82,7 @@ const experience = [
             )}
           </div>
           <CompanyLink {...linkProps} class="experience-logo" data-logo={logo}>
-            <img src={`${import.meta.env.BASE_URL}/company-logos/${logo}`} width="80" height="50" alt={website ? company : ""} loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}company-logos/${logo}`} width="80" height="50" alt={website ? company : ""} loading="lazy" />
           </CompanyLink>
         </li>
         );
@@ -110,7 +110,7 @@ const experience = [
             )}
           </div>
           <span class="experience-logo" data-logo={logo}>
-            <img src={`${import.meta.env.BASE_URL}/company-logos/${logo}`} width="80" height="50" alt="" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}company-logos/${logo}`} width="80" height="50" alt="" loading="lazy" />
           </span>
         </li>
       ))}
@@ -118,7 +118,7 @@ const experience = [
   </section>
   <Blog />
   <section id="love" aria-label="Love" class="py-8 text-center">
-    <a href={`${import.meta.env.BASE_URL}/love/`} data-love aria-label="Open Love" class="text-[#a9253e] text-3xl">♥</a>
+    <a href={`${import.meta.env.BASE_URL}love/`} data-love aria-label="Open Love" class="text-[#a9253e] text-3xl">♥</a>
   </section>
   <Contact />
   <Footer />

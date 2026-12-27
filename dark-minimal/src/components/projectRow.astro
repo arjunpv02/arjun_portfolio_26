@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
   <summary>
     <span><strong>{name}</strong><small>{category}</small></span>
     <span class="row-end">
-      {logo && <img class="company-logo" src={`${base}/company-logos/${logo}`} width="72" height="54" alt="" loading="lazy" />}
+      {logo && <img class="company-logo" src={`${base}company-logos/${logo}`} width="72" height="54" alt="" loading="lazy" />}
       <span class="arrow" aria-hidden="true">⌄</span>
     </span>
   </summary>
@@ -24,8 +24,8 @@ const base = import.meta.env.BASE_URL;
       <ul class="list-disc pl-5 mt-2 space-y-2 text-sm">{points.map((point: string) => <li>{point}</li>)}</ul>
     </div>
     <figure>
-      {image ? <img class="project-photo" src={`${base}/${image}`} alt={image === "ev-fleet.png" ? "Electric truck charging at a fleet depot" : "Workers unloading bags of ice from a refrigerated van"} loading="lazy" /> : <div class="project-image" role="img" aria-label={`${name} conceptual illustration`}
-        style={`background-image:url('${base}/project-illustrations.png');background-position:${(imageIndex % 4) * (100 / 3)}% ${Math.floor(imageIndex / 4) * (100 / 3)}%`}></div>}
+      {image ? <img class="project-photo" src={`${base}${image}`} alt={image === "ev-fleet.png" ? "Electric truck charging at a fleet depot" : "Workers unloading bags of ice from a refrigerated van"} loading="lazy" /> : <div class="project-image" role="img" aria-label={`${name} conceptual illustration`}
+        style={`background-image:url('${base}project-illustrations.png');background-position:${(imageIndex % 4) * (100 / 3)}% ${Math.floor(imageIndex / 4) * (100 / 3)}%`}></div>}
     </figure>
   </div>
 </details>
